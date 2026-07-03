@@ -1,21 +1,39 @@
 const path = require("path");
+const webpack = require("webpack");
+const { defineConfig } = require("@vue/cli-service");
 
-module.exports = {
-  "transpileDependencies": [
-  ],
+module.exports = defineConfig({
+  transpileDependencies: [],
 
-  publicPath: process.env.NODE_ENV === 'production'
-  ? '/'
-  : '/',
+  publicPath: process.env.NODE_ENV === "production" ? "/" : "/",
 
-  //css: { extract: false },
-
-  chainWebpack: config => {
+  chainWebpack: (config) => {
     config.module
-        .rule("vue")
-        .use("vue-svg-inline-loader")
-            .loader("vue-svg-inline-loader")
-            .options({ /* ... */ });
-}
+      .rule("vue")
+      .use("vue-svg-inline-loader")
+      .loader("vue-svg-inline-loader")
+      .options({/* ... */});
+  },
 
-}
+  devServer: {
+    allowedHosts: "all",
+  },
+
+  lintOnSave: false,
+
+  configureWebpack: {
+    resolve: {
+      fallback: {
+        url: require.resolve("url/"),
+        buffer: require.resolve("buffer/"),
+        process: require.resolve("process/browser"),
+      },
+    },
+    plugins: [
+      new webpack.ProvidePlugin({
+        process: "process/browser",
+        Buffer: ["buffer", "Buffer"],
+      }),
+    ],
+  },
+});
