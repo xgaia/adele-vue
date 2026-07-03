@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve --port 9090",
-    "build": "vue-cli-service build",
-    "build-cutter": "vue-cli-service build --inline-vue --target lib --name textCutter ./src/components/editors/TextCutterEditor.vue && cp ./dist/textCutter.css ./text-cutter/ && cp ./dist/textCutter.umd.min.js ./text-cutter/",
-    "deploy-cutter": "cp ./dist/textCutter.css ./text-cutter/ && cp ./dist/textCutter.umd.min.js ./text-cutter/",
+    "build:prod": "vue-cli-service build --mode production",
+    "build:staging": "vue-cli-service build --mode development",
+    "build:cutter": "vue-cli-service build --inline-vue --target lib --name textCutter ./src/components/editors/TextCutterEditor.vue && cp ./dist/textCutter.css ./text-cutter/ && cp ./dist/textCutter.umd.min.js ./text-cutter/",
+    "deploy:cutter": "cp ./dist/textCutter.css ./text-cutter/ && cp ./dist/textCutter.umd.min.js ./text-cutter/",
     "lint": "vue-cli-service lint",
+    "lint:fix": "vue-cli-service lint --fix",
     "test": "jest --no-cache"
   },
   "dependencies": {
